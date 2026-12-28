@@ -1,0 +1,45 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3F7D63">
+<title>Ma pratique</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<style>
+body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#f7f5f1;color:#222}
+main{max-width:520px;margin:auto;padding:16px}
+h1,h2,h3{color:#3F7D63;line-height:1.25;margin:.8em 0 .4em}h1{font-size:26px}h2{font-size:21px}h3{font-size:17px}
+.card{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:14px;padding:14px;margin:10px 0;font:inherit}
+.btn,.file{display:inline-block;background:#3F7D63;color:#fff;border:0;border-radius:12px;padding:12px 16px;margin:6px 6px 6px 0;font:inherit}
+.alt{background:#e4ece8;color:#245}input[type=file]{display:none}
+img,audio,textarea{width:100%;border-radius:12px}
+textarea{box-sizing:border-box;min-height:140px;border:1px solid #ccc;padding:10px;font:inherit}
+ul{padding-left:20px}
+</style></head><body><main id="m"></main><script>
+const m=document.getElementById('m');let db;
+const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('pratique',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(mode,f)=>new Promise((ok,no)=>{const t=db.transaction('s',mode),r=f(t.objectStore('s'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
+const get=k=>tx('readonly',s=>s.get(k)),put=(k,v)=>tx('readwrite',s=>s.put(v,k));
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+function filePick(label,accept,cb,cls){const i=el('input',{type:'file',accept});i.onchange=()=>i.files[0]&&cb(i.files[0]).catch(e=>alert("Ça n'a pas marché : "+e.message));return el('label',{className:'btn '+(cls||'')},label,i)}
+async function load(f){const d=JSON.parse(await f.text());if(!Array.isArray(d.sessions))throw new Error('ce fichier ne contient pas de séances');await put('data',d);await home()}
+async function backup(){const notes={};for(const k in localStorage)if(k.startsWith('note:'))notes[k]=localStorage[k];
+ const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({notes})],{type:'application/json'})),download:'mes-notes.json'});a.click()}
+async function restore(f){const d=JSON.parse(await f.text());for(const k in d.notes)if(k.startsWith('note:'))localStorage[k]=d.notes[k];alert('Notes retrouvées')}
+async function home(){scrollTo(0,0);const d=await get('data');m.replaceChildren(el('h1',{},'Ma pratique'));
+ if(!d){m.append(el('p',{},'Charge ton fichier de séances. Une seule fois.'),filePick('Charger mes séances','',load));return}
+ for(const c of [...new Set(d.sessions.map(s=>s.category))]){m.append(el('h2',{},c));
+  for(const s of d.sessions.filter(s=>s.category===c)){const b=el('button',{className:'card'},el('b',{},s.title),el('br',{}),s.subtitle);b.onclick=()=>show(s);m.append(b)}}
+ const nb=el('button',{className:'btn alt'},'Sauvegarder mes notes');nb.onclick=backup;
+ m.append(el('h3',{},'Réglages'),nb,filePick('Retrouver mes notes','',restore,'alt'),filePick('Mettre à jour les séances','',load,'alt'))
+ m.append(el('h3',{},'Remplacer un enregistrement'),...d.sessions.flatMap(s=>s.poses.map(p=>filePick(s.title+' · '+p.name,'audio/*',async f=>{await put('audio:'+p.id,f);alert('Enregistrement remplacé')},'alt'))))}
+async function show(s){scrollTo(0,0);const back=el('button',{className:'btn alt'},'Retour');back.onclick=home;
+ m.replaceChildren(back,el('h1',{},s.title),el('p',{},s.subtitle));
+ for(const p of s.poses){m.append(el('h2',{},p.name),el('img',{src:p.image,alt:p.name}));
+  const box=el('div',{});m.append(el('h2',{},'Ma guidance'),box);
+  const player=async()=>{const blob=await get('audio:'+p.id),src=blob?URL.createObjectURL(blob):p.audio;
+   if(!src){box.replaceChildren(filePick('Ajouter mon audio','audio/*',async f=>{await put('audio:'+p.id,f);await player()}));return}
+   const a=el('audio',{controls:true,src});box.replaceChildren(a);
+   a.onplay=()=>{for(const o of m.querySelectorAll('audio'))if(o!==a)o.pause();if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:'Ma pratique'})}};
+  await player();
+  for(const b of p.blocks){m.append(el('h3',{},b.h));if(b.p)m.append(el('p',{},b.p));if(b.list)m.append(el('ul',{},...b.list.map(x=>el('li',{},x))))}}
+ const t=el('textarea',{placeholder:'Date, comment je me sentais avant, après, à ajuster…',value:localStorage['note:'+s.id]||''});
+ t.oninput=()=>localStorage['note:'+s.id]=t.value;m.append(el('h2',{},'Mes notes'),t)}
+(async()=>{db=await open();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');await home()})();
+</script></body></html>
