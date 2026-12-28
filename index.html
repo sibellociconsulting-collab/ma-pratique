@@ -2,44 +2,118 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#9D4A2D">
 <title>Ma pratique</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo-192.png">
 <style>
-body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#F9F7F3;color:#2B2A24}
-main{max-width:520px;margin:auto;padding:16px}
-h1,h2,h3{color:#2F3520;line-height:1.25;margin:.8em 0 .4em}h1{font-size:26px}h2{font-size:21px}h3{font-size:17px}
-.card{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:14px;padding:14px;margin:10px 0;font:inherit}
-.btn,.file{display:inline-block;background:#9D4A2D;color:#F9F7F3;border:0;border-radius:12px;padding:12px 16px;margin:6px 6px 6px 0;font:inherit}
-.alt{background:#EBDDC6;color:#2F3520}input[type=file]{display:none}
-img,audio,textarea{width:100%;border-radius:12px}
-textarea{box-sizing:border-box;min-height:140px;border:1px solid #D9C4A5;padding:10px;font:inherit}
-ul{padding-left:20px}
-</style></head><body><main id="m"></main><script>
-const m=document.getElementById('m');let db;
+@font-face{font-family:Cormorant;font-weight:500;src:url(cormorant-500.woff2) format('woff2')}
+@font-face{font-family:Cormorant;font-weight:600;src:url(cormorant-600.woff2) format('woff2')}
+@font-face{font-family:Karla;font-weight:400;src:url(karla-400.woff2) format('woff2')}
+@font-face{font-family:Karla;font-weight:700;src:url(karla-700.woff2) format('woff2')}
+:root{--terre:#9D4A2D;--creme:#F9F7F3;--olive:#2F3520;--encre:#2B2A24;--sable:#EBDDC6;--trait:#D9C4A5;--doux:#655F50}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.55 Karla,system-ui,sans-serif;background:var(--creme);color:var(--encre)}
+main{max-width:560px;margin:auto;padding:16px 20px 56px}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;color:var(--olive);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:40px}h2{font-size:32px}h3{font-size:25px;margin:30px 0 8px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding:0;list-style:none}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+:focus-visible,.file:focus-within{outline:3px solid var(--terre);outline-offset:3px}
+.doux{color:var(--doux)}.petit{font-size:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--terre);color:var(--creme);border:0;border-radius:12px;padding:10px 18px;margin:6px 8px 6px 0;text-align:left}
+.alt{background:var(--sable);color:var(--olive)}
+.lien{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:4px 0;margin:0 18px 0 0;color:var(--terre);text-decoration:underline;text-underline-offset:4px;font-size:16px;text-align:left}
+.file{position:relative;cursor:pointer}.file input{position:absolute;inset:0;opacity:0;width:1px;height:1px}
+.tete{text-align:center;padding:14px 0 22px}.tete svg{width:88px;height:auto;display:block;margin:0 auto 10px}
+.suite{display:block;width:100%;border:0;border-radius:16px;background:var(--terre);color:var(--creme);padding:18px 20px;text-align:left}
+.suite b{display:block;font:600 28px/1.15 Cormorant,Georgia,serif;margin:2px 0}
+details.etape{border-top:1px solid var(--trait)}details.etape:last-of-type{border-bottom:1px solid var(--trait)}
+.etape summary{list-style:none;display:flex;gap:14px;align-items:baseline;padding:16px 0}.etape summary::-webkit-details-marker{display:none}
+.num{flex:none;width:34px;font:600 30px/1 Cormorant,Georgia,serif;color:var(--terre)}
+.etape summary h2{font-size:26px}
+.etape .dedans{padding:0 0 16px 48px}
+.jour{display:flex;justify-content:space-between;gap:12px;align-items:baseline;width:100%;min-height:52px;background:#fff;border:0;border-radius:12px;padding:13px 16px;margin:8px 0;text-align:left}
+.jour span:last-child{flex:none;font-size:15px;color:var(--terre)}
+.barre{display:flex;justify-content:space-between;margin-bottom:14px}
+.raison{font:500 24px/1.3 Cormorant,Georgia,serif;color:var(--olive);margin:12px 0}
+.resume{background:var(--sable);border-radius:16px;padding:14px 18px;margin:18px 0 8px}.resume p{margin:4px 0}
+.pose{margin-top:38px;padding-top:26px;border-top:1px solid var(--trait)}
+.photo{display:block;width:100%;height:auto;border-radius:16px;margin:16px 0 0;background:var(--sable)}
+.vide{display:grid;place-items:center;min-height:170px;padding:20px;text-align:center;color:var(--doux)}
+.mat li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid var(--sable)}
+.mat li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--terre)}
+.mat li.opt::before{background:none;border:2px solid var(--trait)}
+.pas{counter-reset:p}.pas li{counter-increment:p;position:relative;padding:7px 0 7px 42px}
+.pas li::before{content:counter(p);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--sable);color:var(--olive);font-size:16px;font-weight:700;line-height:28px;text-align:center}
+.garde{border-left:4px solid var(--terre);padding:2px 0 2px 16px;margin:18px 0}
+audio{width:100%;margin:8px 0 2px}
+.mots{margin-top:6px}.mots summary{color:var(--terre);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:9px 0}
+.mots li{display:flex;gap:12px;padding:7px 0}.mots li span{flex:none;width:52px;color:var(--terre);font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:150px;border:1px solid var(--trait);border-radius:12px;background:#fff;padding:12px;font:inherit;color:inherit}
+.nav{display:flex;gap:10px;margin-top:26px}.nav .btn{flex:1;margin:0}.nav .btn:last-child{justify-content:flex-end;text-align:right}
+#dit{position:fixed;left:16px;right:16px;bottom:20px;max-width:520px;margin:auto;background:var(--olive);color:var(--creme);border-radius:12px;padding:14px 18px;opacity:0;transition:opacity .2s;pointer-events:none}#dit.vu{opacity:1}
+@media(max-width:380px){h1{font-size:35px}.etape .dedans{padding-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main id="m"></main><div id="dit" role="status"></div><script>
+const m=document.getElementById('m');let db,D,urls=[],tour=0,ici='',avant='';
 const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('pratique',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const tx=(mode,f)=>new Promise((ok,no)=>{const t=db.transaction('s',mode),r=f(t.objectStore('s'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
-const get=k=>tx('readonly',s=>s.get(k)),put=(k,v)=>tx('readwrite',s=>s.put(v,k));
-function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
-function filePick(label,accept,cb,cls){const i=el('input',{type:'file',accept});i.onchange=()=>i.files[0]&&cb(i.files[0]).catch(e=>alert("Ça n'a pas marché : "+e.message));return el('label',{className:'btn '+(cls||'')},label,i)}
-async function load(f){const d=JSON.parse(await f.text());if(!Array.isArray(d.sessions))throw new Error('ce fichier ne contient pas de séances');await put('data',d);await home()}
-async function backup(){const notes={};for(const k in localStorage)if(k.startsWith('note:'))notes[k]=localStorage[k];
- const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({notes})],{type:'application/json'})),download:'mes-notes.json'});a.click()}
-async function restore(f){const d=JSON.parse(await f.text());for(const k in d.notes)if(k.startsWith('note:'))localStorage[k]=d.notes[k];alert('Notes retrouvées')}
-async function home(){scrollTo(0,0);const d=await get('data');m.replaceChildren(el('h1',{},'Ma pratique'));
- if(!d){m.append(el('p',{},'Charge ton fichier de séances. Une seule fois.'),filePick('Charger mes séances','',load));return}
- for(const c of [...new Set(d.sessions.map(s=>s.category))]){m.append(el('h2',{},c));
-  for(const s of d.sessions.filter(s=>s.category===c)){const b=el('button',{className:'card'},el('b',{},s.title),el('br',{}),s.subtitle);b.onclick=()=>show(s);m.append(b)}}
- const nb=el('button',{className:'btn alt'},'Sauvegarder mes notes');nb.onclick=backup;
- m.append(el('h3',{},'Réglages'),nb,filePick('Retrouver mes notes','',restore,'alt'),filePick('Mettre à jour les séances','',load,'alt'))
- m.append(el('h3',{},'Remplacer un enregistrement'),...d.sessions.flatMap(s=>s.poses.map(p=>filePick(s.title+' · '+p.name,'audio/*',async f=>{await put('audio:'+p.id,f);alert('Enregistrement remplacé')},'alt'))))}
-async function show(s){scrollTo(0,0);const back=el('button',{className:'btn alt'},'Retour');back.onclick=home;
- m.replaceChildren(back,el('h1',{},s.title),el('p',{},s.subtitle));
- for(const p of s.poses){m.append(el('h2',{},p.name),el('img',{src:p.image,alt:p.name}));
-  const box=el('div',{});m.append(el('h2',{},'Ma guidance'),box);
-  const player=async()=>{const blob=await get('audio:'+p.id),src=blob?URL.createObjectURL(blob):p.audio;
-   if(!src){box.replaceChildren(filePick('Ajouter mon audio','audio/*',async f=>{await put('audio:'+p.id,f);await player()}));return}
-   const a=el('audio',{controls:true,src});box.replaceChildren(a);
-   a.onplay=()=>{for(const o of m.querySelectorAll('audio'))if(o!==a)o.pause();if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:'Ma pratique'})}};
-  await player();
-  for(const b of p.blocks){m.append(el('h3',{},b.h));if(b.p)m.append(el('p',{},b.p));if(b.list)m.append(el('ul',{},...b.list.map(x=>el('li',{},x))))}}
- const t=el('textarea',{placeholder:'Date, comment je me sentais avant, après, à ajuster…',value:localStorage['note:'+s.id]||''});
- t.oninput=()=>localStorage['note:'+s.id]=t.value;m.append(el('h2',{},'Mes notes'),t)}
-(async()=>{db=await open();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');await home()})();
+const get=k=>tx('readonly',s=>s.get(k)),put=(k,v)=>tx('readwrite',s=>s.put(v,k)),del=k=>tx('readwrite',s=>s.delete(k)),keys=()=>tx('readonly',s=>s.getAllKeys());
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
+const P=(t,c)=>el('p',{className:c||''},t),H=(n,t)=>el('h'+n,{},t),L=(c,a)=>el(c==='pas'?'ol':'ul',{className:c},a.map(x=>el('li',{},x)));
+const bouton=(t,c,f)=>el('button',{type:'button',className:c,onclick:f},t),aller=h=>{location.hash=h};
+let minuteur;function dit(t){const d=document.getElementById('dit');d.textContent=t;d.classList.add('vu');clearTimeout(minuteur);minuteur=setTimeout(()=>d.classList.remove('vu'),3500)}
+const lien=b=>{const u=URL.createObjectURL(b);urls.push(u);return u};
+function fichier(label,accept,cb,cls){const i=el('input',{type:'file',accept});i.onchange=()=>{const f=i.files[0];i.value='';if(f)cb(f).catch(e=>alert("Ça n'a pas marché : "+e.message))};return el('label',{className:cls+' file'},label,i)}
+// Un audio rangé dans l'ancien fichier de séances est mis à l'abri avant de le remplacer.
+async function garderAudios(d){if(!D)return;const neufs=new Map(d.sessions.flatMap(s=>s.poses).map(p=>[cle(p),p]));
+ for(const p of D.sessions.flatMap(s=>s.poses)){const k=cle(p);if(p.audio&&!(neufs.get(k)||{}).audio&&!await get(k))await put(k,await(await fetch(p.audio)).blob())}}
+async function charger(f){let d;try{d=JSON.parse(await f.text())}catch(e){throw new Error("ce n'est pas le fichier des séances")}
+ if(!Array.isArray(d.sessions))throw new Error('ce fichier ne contient pas de séances');await garderAudios(d);await put('data',d);D=d;dit('Tes séances sont chargées');location.hash?aller(''):await rendre()}
+async function sauver(){const notes={};for(const k in localStorage)if(k.startsWith('note:'))notes[k]=localStorage[k];
+ el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({notes})],{type:'application/json'})),download:'mes-notes.json'}).click()}
+async function retrouver(f){const d=JSON.parse(await f.text());for(const k in d.notes)if(k.startsWith('note:'))localStorage[k]=d.notes[k];dit('Notes retrouvées')}
+async function reduire(f){const b=await createImageBitmap(f),r=Math.min(1,1400/Math.max(b.width,b.height)),c=el('canvas',{width:Math.round(b.width*r),height:Math.round(b.height*r)});
+ c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(new Error('photo illisible')),'image/jpeg',.86))}
+const logo=()=>{const d=el('div',{});d.innerHTML='<svg viewBox="70 140 372 230" aria-hidden="true" fill="#9D4A2D"><circle cx="256" cy="216" r="66"/><path d="M101 271c62 0 85 67 155 67s93-67 155-67" fill="none" stroke="#9D4A2D" stroke-width="47" stroke-linecap="round"/></svg>';return d.firstChild};
+const cle=p=>'audio:'+(p.audioId||p.id);
+async function accueil(){const ks=new Set(await keys()),out=[el('header',{className:'tete'},logo(),H(1,'Ma pratique'),D&&D.accroche?P(D.accroche,'doux'):null)];
+ if(!D)return[...out,P('Charge ton fichier de séances. Une seule fois.'),fichier('Charger mes séances','',charger,'btn')];
+ const pret=s=>s.poses.every(p=>ks.has(cle(p))||p.audio),ligne=s=>el('button',{type:'button',className:'jour',onclick:()=>aller(s.id)},el('span',{},s.title),el('span',{},pret(s)?'Audio prêt':''));
+ const vu=D.sessions.find(s=>s.id===localStorage.dernier)||D.sessions[0];
+ out.push(el('button',{type:'button',className:'suite',onclick:()=>aller(vu.id)},localStorage.dernier?'Reprendre':'Commencer',el('b',{},vu.title),vu.subtitle));
+ if(D.etapes){if(D.guides)out.push(H(3,'À lire avant de commencer'),...D.guides.map(g=>bouton(g.titre,'btn alt',()=>aller('guide-'+g.id))));
+  out.push(H(3,'Le chemin'),D.chemin?P(D.chemin):null);
+  for(const e of D.etapes)out.push(el('details',{className:'etape',open:vu.etape===e.n},el('summary',{},el('span',{className:'num'},e.n),el('div',{},H(2,e.titre),el('span',{className:'doux petit'},e.jours))),
+   el('div',{className:'dedans'},P(e.pourquoi),D.sessions.filter(s=>s.etape===e.n).map(ligne))))}
+ else for(const c of [...new Set(D.sessions.map(s=>s.category))])out.push(H(3,c),...D.sessions.filter(s=>s.category===c).map(ligne));
+ out.push(H(3,'Réglages'),bouton('Sauvegarder mes notes','btn alt',sauver),fichier('Retrouver mes notes','',retrouver,'btn alt'),fichier('Mettre à jour les séances','',charger,'btn alt'));return out}
+function guide(g){const r=D.sessions.find(s=>s.id===avant);return[r?el('div',{className:'barre'},bouton('← '+r.title,'lien',()=>aller(r.id))):retour(),H(1,g.titre),...g.blocs.flatMap(blocs)]}
+const blocs=b=>[H(3,b.h),b.p?P(b.p):null,b.list?L('mat',b.list):null,b.pas?L('pas',b.pas):null];
+const retour=()=>el('div',{className:'barre'},bouton('← Le chemin','lien',()=>aller('')));
+async function audio(p,s,box){const k=cle(p),b=await get(k),src=b?lien(b):p.audio,choisir=(t,c)=>fichier(t,'audio/*',async f=>{await put(k,f);await audio(p,s,box);dit('Enregistrement ajouté')},c);
+ if(!src){box.replaceChildren(choisir('Ajouter mon audio','btn'));if(p.mots)box.append(el('details',{className:'mots'},el('summary',{},'Lire la guidance'),el('ul',{},p.mots.map(([t,x])=>el('li',{},el('span',{},t),el('div',{},x))))));return}
+ const a=el('audio',{controls:true,src});a.onplay=()=>{for(const o of m.querySelectorAll('audio'))if(o!==a)o.pause();if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:'Ma pratique'})};
+ box.replaceChildren(a,choisir("Remplacer l'enregistrement",'lien'))}
+async function photo(cl,t,nom,box){const b=await get('photo:'+cl),src=b?lien(b):t.image,choisir=(x)=>fichier(x,'image/*',async f=>{await put('photo:'+cl,await reduire(f));await photo(cl,t,nom,box);dit('Photo changée pour toutes les séances avec cette posture')},'lien');
+ box.replaceChildren(src?el('img',{className:'photo',src,alt:'Installation : '+nom}):el('div',{className:'photo vide'},'Pas encore de photo'),choisir(src?'Changer la photo':'Ajouter une photo'));
+ if(b&&t.image)box.append(bouton("Remettre la photo d'avant",'lien',async()=>{await del('photo:'+cl);await photo(cl,t,nom,box)}))}
+async function seance(s){localStorage.dernier=s.id;const i=D.sessions.indexOf(s),e=(D.etapes||[]).find(x=>x.n===s.etape),deux=s.poses.length>1,out=[retour()];
+ if(!e)out.push(H(1,s.title),P(s.subtitle));
+ else{out.push(P(s.title.split(' · ')[0]+', étape '+e.n+' : '+e.titre.toLowerCase(),'doux'),H(1,s.nom),P(s.pourquoi,'raison'),
+  el('div',{className:'resume'},s.poses.map((p,n)=>P((deux?(n+1)+'. ':'')+D.postures[p.posture].nom+', '+p.min+' minutes')),P('Souffle : '+s.souffle)),
+  bouton("Aller à l'audio",'lien',()=>document.getElementById('ecoute').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})))}
+ for(const [n,p] of s.poses.entries()){const t=p.posture?D.postures[p.posture]:p,x=el('section',{className:'pose'}),im=el('div',{}),au=el('div',{});out.push(x);
+  const ec=H(3,'Écouter');if(!n)ec.id='ecoute';
+  if(!p.posture){x.append(H(2,p.name),im,ec,au,...(p.blocks||[]).flatMap(blocs).filter(Boolean));await photo(p.id,t,p.name,im);await audio(p,s,au);continue}
+  x.append(...[deux?P('Posture '+(n+1)+' sur 2','doux'):null,H(2,t.nom),P([t.en,t.sa].filter(Boolean).join(' · '),'doux petit'),im,
+   el('div',{className:'garde'},P(t.attention),t.alternative?P(t.alternative):null,t.vers?bouton('Ouvrir '+D.sessions.find(q=>q.id===t.vers).title,'lien',()=>aller(t.vers)):null),
+   H(3,'Ton matériel'),el('ul',{className:'mat'},t.materiel.map(q=>el('li',{},q)),(t.option||[]).map(q=>el('li',{className:'opt'},'En option : '+q))),
+   D.guides?bouton('Je n\'ai pas ce matériel','lien',()=>aller('guide-materiel')):null,
+   H(3,"T'installer"),L('pas',t.installer),H(3,'Respirer'),P(p.respirer.p),p.respirer.pas?L('pas',p.respirer.pas):null,p.respirer.fin?P(p.respirer.fin,'doux'):null,
+   ec,P(p.min+' minutes. Quand ton installation est confortable, lance la piste.','doux'),au,H(3,'Revenir'),L('pas',t.revenir),deux&&!n?P('Ensuite, installe la deuxième posture. Prends le temps qu\'il te faut.','doux'):null].filter(Boolean));
+  await photo(p.posture,t,t.nom,im);await audio(p,s,au)}
+ const no=el('textarea',{placeholder:'Date, comment je me sentais avant, après, à ajuster…',value:localStorage['note:'+s.id]||''});no.setAttribute('aria-label','Mes notes');no.oninput=()=>localStorage['note:'+s.id]=no.value;
+ out.push(H(3,'Mes notes'),no);const a=D.sessions[i-1],z=D.sessions[i+1];
+ if(e)out.push(el('nav',{className:'nav'},a?bouton('← '+a.title.split(' · ')[0],'btn alt',()=>aller(a.id)):null,z?bouton(z.title.split(' · ')[0]+' →','btn alt',()=>aller(z.id)):null));return out}
+async function rendre(){const moi=++tour,h=decodeURIComponent(location.hash.slice(1)),s=D&&D.sessions.find(x=>x.id===h),g=D&&(D.guides||[]).find(x=>'guide-'+x.id===h),vieux=urls;urls=[];if(h!==ici){avant=ici;ici=h}
+ const out=s?await seance(s):g?guide(g):await accueil();if(moi!==tour)return;m.replaceChildren(...out.filter(Boolean));vieux.forEach(u=>URL.revokeObjectURL(u));scrollTo(0,0)}
+(async()=>{db=await open();D=await get('data');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');addEventListener('hashchange',rendre);await rendre()})();
 </script></body></html>
